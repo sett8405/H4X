@@ -75,6 +75,7 @@ static void help(void) {
   uputs("  shell           open a nested shell\n");
   uputs("  history         show active shell levels\n");
   uputs("  fork-demo       demonstrate fork and wait\n");
+  uputs("  getppid         show the parent process id\n");
   uputs("  help            show this help\n");
   uputs("  exit            leave the shell\n");
   uputs("\nExamples:\n");
@@ -103,6 +104,14 @@ static void fork_demo(void) {
     uputs("fork-demo: child cleanup failed\n");
   else
     uputs("fork-demo: parent collected the child\n");
+}
+
+static void show_ppid(void) {
+  int ppid = getppid();
+  if (ppid < 0)
+    uputs("getppid: system call failed\n");
+  else
+    uprintf("getppid: pid %d, parent pid %d\n", getpid(), ppid);
 }
 
 static void nested_shell(void) {
@@ -181,6 +190,7 @@ void sh_main(void) {
     else if (!ustrcmp(argv[0], "shell")) nested_shell();
     else if (!ustrcmp(argv[0], "history")) history();
     else if (!ustrcmp(argv[0], "fork-demo")) fork_demo();
+    else if (!ustrcmp(argv[0], "getppid")) show_ppid();
     else if (!ustrcmp(argv[0], "rm")) {
       if (argc < 2) uputs("usage: rm PATH\n"); else cmd_rm(argv[1]);
     } else if (!ustrcmp(argv[0], "ps")) cmd_ps();
